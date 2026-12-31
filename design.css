@@ -1,0 +1,1525 @@
+@font-face {
+    font-family: tevyat;
+    src: url(./fonts/tevyat.otf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    /* border: 1px solid black; */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* HEADER - NAVIGATION BAR */
+header {
+    width: 100vw;
+    height: 7vh;
+    background-color: #191c29;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header div:nth-child(1) {
+    color: white;
+    font-size: 24px;
+    display: flex;
+}
+
+header div p {
+    margin: 16px 8px;
+}
+
+header div img {
+    width: 60px;
+}
+
+header div a {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    margin-left: 40px;
+    position: relative;
+}
+
+header div a::before {
+    content: '';
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+header div a:hover::before {
+    width: 100%;
+}
+
+/* The switch - the box around the speaker*/
+header div .toggleSwitch {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background-color: rgb(39, 39, 39); */
+    background-color: #191c29;
+    border-radius: 50%;
+    cursor: pointer;
+    transition-duration: .3s;
+    /* box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.13); */
+    overflow: hidden;
+  }
+  
+/* Hide default HTML checkbox */
+header div #checkboxInput {
+    display: none;
+}
+
+header div .bell {
+    width: 18px;
+}
+
+header div .bell path {
+    fill: white;
+}
+
+header div .speaker {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition-duration: .3s;
+}
+
+header div .speaker svg {
+    width: 18px;
+}
+
+header div .mute-speaker {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 3;
+    transition-duration: .3s;
+}
+
+header div .mute-speaker svg {
+    width: 18px;
+}
+
+header div #checkboxInput:checked + .toggleSwitch .speaker {
+    opacity: 0;
+    transition-duration: .3s;
+}
+
+header div #checkboxInput:checked + .toggleSwitch .mute-speaker {
+    opacity: 1;
+    transition-duration: .3s;
+}
+
+header div #checkboxInput:active + .toggleSwitch {
+    transform: scale(0.7);
+}
+
+header div #checkboxInput:hover + .toggleSwitch {
+    background-color: rgb(61, 61, 61);
+    /* background-color: #191c29; */
+}
+
+/* SECTION - CONTENT PAGE */
+#home {
+    width: 100vw;
+    height: 400vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#news {
+    width: 100vw;
+    height: 200vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#characters {
+    width: 100vw;
+    height: 100vh;
+    /* background-color: black; */
+    background: url(./background/bar.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#enemies {
+    width: 100vw;
+    height: 100vh;
+    background: url(./background/bar.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: center; */
+}
+
+#lore {
+    width: 100vw;
+    height: 100vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#regions {
+    width: 100vw;
+    height: 100vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: center; */
+}
+
+#gameplay {
+    width: 100vw;
+    height: 100vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: none;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: center;
+}
+
+#about {
+    width: 100vw;
+    height: 100vh;
+    background: url(./background/bg.png) center / cover no-repeat;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SECTION - HOME PAGE - NEWS */
+.news {
+    width: 100vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+}
+
+.news .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 24px 80px;
+}
+
+.news .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.news .content .card {
+    width: 30vw;
+    height: 50vh;
+    margin: 8px 8px;
+    border: solid black;
+    box-shadow: 5px 7px;
+    filter: brightness(0.75);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.news .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+.news .content .card:nth-child(3) {
+    border-radius: 0 40px 0 0;
+}
+
+.news .content .card:hover {
+    filter: brightness(1);
+}
+
+.news .content .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news .content .card .label {
+    color: white;
+    font-size: x-large;
+    padding: 16px;
+    margin-top: -130px;
+}
+
+.news .content .card .label .date {
+    padding: 0px 0px 8px 0px;
+}
+
+.news .foot {
+    color: black;
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0 40px;
+    padding: 8px 80px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* SECTION - HOME PAGE - CHARACTERS */
+.characters {
+    width: 100vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+}
+
+.characters .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 8px 80px 24px;
+}
+
+.characters .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 80px;
+}
+
+.characters .content .card {
+    width: 20vw;
+    height: 50vh;
+    margin: 8px 8px;
+    border: solid black;
+    box-shadow: 5px 8px;
+    filter: brightness(0.75);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.characters .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+.characters .content .card:nth-child(6) {
+    border-radius: 0 40px 0 0;
+}
+
+.characters .content .card:hover{
+    width: 70%;
+    filter: brightness(1);
+}
+
+.characters .content .card .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.characters .content .card:hover .image {
+    transition: 0.7s;
+    transform: scale(1.2);
+}
+
+.characters .content .card .background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: brightness(1);
+    opacity: 0;
+}
+
+.characters .content .card:hover .background {
+    opacity: 1;
+    transition: 0.3s;
+}
+
+.characters .content .card .layer {
+    width: 100%;
+    height: 20%;
+    /* IF SCREEN IS NOT IN FULL SCREEN */
+    /* margin-top: -250px; */
+    /* IF SCREEN IS SET TO FULL SCREEN */
+    margin-top: -10px;
+    position: relative;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.characters .content .card .layer .info {
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    bottom: 100px;
+    padding: 24px;
+    opacity: 0;
+}
+
+.characters .content .card:hover .layer .info {
+    opacity: 1;
+    animation: infoAnim 1.5s ease-in-out;
+}
+
+/* SECTION - HOME PAGE - ENEMIES */
+.enemies {
+    width: 100vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+}
+
+.enemies .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 24px 80px;
+}
+
+.enemies .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 80px;
+}
+
+.enemies .content .card {
+    width: 30vw;
+    height: 50vh;
+    margin: 8px 8px;
+    border: solid black;
+    box-shadow: 5px 7px;
+    filter: brightness(0.75);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.enemies .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+.enemies .content .card:nth-child(4) {
+    border-radius: 0 40px 0 0;
+}
+
+.enemies .content .card .slides {
+    width: 30vw;
+    height: 50vh;
+}
+
+.enemies .content .card:hover {
+    filter: brightness(1);
+}
+
+.enemies .content .card .slides img {
+    width: 75%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.enemies .content .card .slides {
+    display: none;
+}
+
+/* NOT WORKING */
+.enemies .content .card .slides .fade {
+    animation: slideFade 0.5s ease-in-out;
+}
+
+.enemies .content .card .label {
+    color: white;
+    font-size: x-large;
+    padding: 16px;
+    margin-top: -80px;
+    z-index: 10;
+}
+
+/* SECTION - HOME PAGE - LORE */
+.lore {
+    width: 100vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+}
+
+.lore .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 8px 80px 24px;
+}
+
+.lore .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 80px;
+}
+
+/* SECTION - HOME PAGE - REGIONS */
+.regions {
+    width: 100vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+}
+
+.regions .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 8px 80px 24px;
+}
+
+.regions .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 80px;
+}
+
+.regions .content .card {
+    width: 20vw;
+    height: 50vh;
+    margin: 8px 8px;
+    border: solid black;
+    box-shadow: 5px 8px;
+    filter: brightness(0.75);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.regions .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+.regions .content .card:nth-child(6) {
+    border-radius: 0 40px 0 0;
+}
+
+.regions .content .card:hover{
+    width: 70%;
+    filter: brightness(1);
+}
+
+.regions .content .card .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.regions .content .card:hover .image {
+    transition: 0.7s;
+    transform: scale(1.2);
+}
+
+.regions .content .card .background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: brightness(1);
+    opacity: 0;
+}
+
+.regions .content .card:hover .background {
+    opacity: 1;
+    transition: 0.3s;
+}
+
+.regions .content .card .layer {
+    width: 100%;
+    height: 20%;
+    /* IF SCREEN IS NOT IN FULL SCREEN */
+    /* margin-top: -250px; */
+    /* IF SCREEN IS SET TO FULL SCREEN */
+    margin-top: -10px;
+    position: relative;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.regions .content .card .layer .info {
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    bottom: 100px;
+    padding: 24px;
+    opacity: 0;
+}
+
+.regions .content .card:hover .layer .info {
+    opacity: 1;
+    animation: infoAnim 1.5s ease-in-out;
+}
+
+
+
+
+/* SECTION - SEE MORE BUTTON */
+/* .foot button {
+    position: relative;
+    left: 0;
+    margin: 24px 1560px 16px;
+} */
+/* 
+.foot button {
+    width: max-content;
+    display: flex;
+    padding: 8px 24px;
+    text-decoration: none;
+    font-size: 25px;
+    color: white;
+    background: #454857;
+    box-shadow: 6px 6px 0 black;
+    transform: skewX(-15deg);
+    border: none;
+}
+  
+.foot button:focus {
+    outline: none;
+}
+  
+.foot button:hover {
+    transition: 0.5s;
+    box-shadow: 10px 10px 0 #3a415f;
+}
+  
+.foot button .second {
+    transition: 0.5s;
+    margin-right: 0px;
+}
+  
+.foot button:hover .second {
+    transition: 0.5s;
+    margin-right: 45px;
+}
+  
+.span {
+    transform: skewX(15deg)
+}
+  
+.second {
+    width: 20px;
+    margin-left: 30px;
+    position: relative;
+    top: 12%;
+}
+  
+.second .one {
+    transition: 0.4s;
+    transform: translateX(-60%);
+}
+  
+.second .two {
+    transition: 0.5s;
+    transform: translateX(-30%);
+}
+  
+.foot button:hover .three {
+    animation: color_anim 1s infinite 0.2s;
+}
+  
+.foot button:hover .one {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.6s;
+}
+  
+.foot button:hover .two {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.4s;
+} */
+  
+.foot button {
+    position: absolute;
+    right: 0;
+    margin: 40px 120px 40px 0px;
+    padding: 8px;
+}
+
+.foot button {
+    display: flex;
+    padding: 8px 24px;
+    text-decoration: none;
+    font-size: 25px;
+    color: white;
+    background: #454857;
+    box-shadow: 6px 6px 0 black;
+    transform: skewX(-15deg);
+    border: none;
+}
+  
+.foot button:focus {
+    outline: none;
+}
+  
+.foot button:hover {
+    transition: 0.5s;
+    box-shadow: 10px 10px 0 #3a415f;
+}
+  
+.foot button .second {
+    transition: 0.5s;
+    margin-right: 0px;
+}
+  
+.foot button:hover .second {
+    transition: 0.5s;
+    margin-right: 45px;
+}
+  
+.foot button .span {
+    transform: skewX(15deg)
+}
+  
+.foot button span g .second {
+    width: 20px;
+    margin-left: 30px;
+    position: relative;
+    top: 12%;
+}
+  
+.foot button span g .second .one {
+    transition: 0.4s;
+    transform: translateX(-60%);
+}
+  
+.foot button span g .two {
+    transition: 0.5s;
+    transform: translateX(-30%);
+}
+  
+.foot button:hover .three {
+    animation: color_anim 1s infinite 0.2s;
+}
+  
+.foot button:hover .one {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.6s;
+}
+  
+.foot button:hover .two {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.4s;
+}
+
+
+/* SECTION - NEWS PAGE*/
+#news .news-one {
+    width: 100vw;
+    height: 50vh;
+    background: url(./background/bar.png) center / cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#news .news-one .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+#news .news-one .content .card {
+    width: 20vw;
+    height: 40vh;
+    border: solid black;
+    box-shadow: 5px 7px;
+    filter: brightness(0.75);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#news .news-one .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+#news .news-one .content .card:nth-child(3) {
+    border-radius: 0 40px 0 0;
+}
+
+#news .news-two {
+    width: 100vw;
+    height: 150vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#news .news-two .head {
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    margin: 16px 80px 48px;
+}
+
+#news .news-two .head p:nth-child(1) {
+    padding: 16px 32px;
+    border-right: 1px solid black;
+}
+
+#news .news-two .head p:nth-child(2) {
+    padding: 16px 32px;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+}
+
+#news .news-two .head p:nth-child(3) {
+    padding: 16px 32px;
+    border-left: 1px solid black;
+}
+
+#news .news-two .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 48px;
+    padding: 0 80px;
+    gap: 32px;
+}
+
+#news .news-two .content .card {
+    width: 25vw;
+    height: 50vh;
+    border: solid black;
+    box-shadow: 5px 7px;
+    filter: brightness(0.75);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#news .news-two .content .card:nth-child(1) {
+    border-radius: 40px 0 0 0;
+}
+
+#news .news-two .content .card:nth-child(4) {
+    border-radius: 0 40px 0 0;
+}
+
+#news .news-two .news-foot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5vw;
+}
+
+#news .news-two .news-foot .moreBtn {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    width: 90vw;
+    background-color: #3a415f;
+    padding: 8px;
+}
+
+/* SECTION - CHARACTERS PAGE */
+#characterSectionMondstadt,
+#characterSectionLiyue,
+#characterSectionInazuma, 
+#characterSectionSumeru,
+#characterSectionFontaine,
+#characterSectionOther {
+    display: none;
+}
+
+#characters .container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+#characters .container .emblem {
+    width: 10vw;
+    height: 93vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#characters .container .emblem img {
+    width: 50%;
+    margin: 16px;
+    filter: contrast(0%);
+}
+
+#characters .container .emblem img:nth-child(1):hover,
+#characters .container .emblem img:nth-child(2):hover,
+#characters .container .emblem img:nth-child(3):hover,
+#characters .container .emblem img:nth-child(4):hover,
+#characters .container .emblem img:nth-child(5):hover,
+#characters .container .emblem img:nth-child(6):hover,
+#characters .container .emblem img:nth-child(7):hover {
+    filter: none;
+}
+
+#characters .container .content {
+    width: 90vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#characters .container .content .des {
+    width: 30vw;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#characters .container .content .des .character-one {
+    width: 25vw;
+    height: 25vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px;
+}
+
+#characters .container .content .des .character-one img {
+    width: 50%;
+    filter: contrast(50%);
+}
+
+#characters .container .content .des .character-two {
+    width: 25vw;
+    height: 40vh;
+    display: flex;
+    flex-direction: column;
+    border-top: solid white;
+    border-bottom: solid white;
+}
+
+#characters .container .content .des .character-two p {
+    text-align: center;
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 16px;
+}
+
+#characters .container .content .des .character-two .text {
+    text-align: center;
+    font-family: tevyat;
+    color: white;
+    font-size: 32px;
+    width: 25vw;
+    height: 30vh;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 16px;
+    opacity: 1;
+}
+
+#characters .container .content .des .character-two .text .text1 {
+    font-family: tevyat;
+    color: white;
+    font-size: 32px;
+    margin: -16px;
+    position: relative;
+    bottom: -25px;
+    padding: 16px;
+    opacity: 0.5;
+}
+
+#characters .container .content .des .character-two .text .text2 {
+    font-family: tevyat;
+    color: white;
+    font-size: 32px;
+    margin: -16px;
+    position: relative;
+    bottom: -50px;
+    padding: 16px;
+    opacity: 0.25;
+}
+
+#characters .container .content .card-container {
+    width: 60vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#characters .container .content .card-container .card-gallery {
+    width: 60vw;
+    height: 70vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+#characters .container .content .card-container .card-gallery .card {
+    width: 20vw;
+    height: 70vh;
+    margin: 8px 8px;
+    border: solid black;
+    /* border-radius: 0 40px 0 0; */
+    box-shadow: 5px 8px;
+    filter: brightness(0.75);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#characters .container .content .card-container .card-gallery .card:hover {
+    width: 50%;
+    filter: brightness(1);
+}
+
+#characters .container .content .card-container .card-gallery .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#characters .container .content .card-container .card-gallery .card:hover img {
+    transition: 0.7s;
+    transform: scale(1.3);
+}
+
+#characters .container .content .card-container .card-gallery .card .layer {
+    width: 100%;
+    height: 20%;
+    /* IF SCREEN IS NOT IN FULL SCREEN */
+    /* margin-top: -370px; */
+    /* IF SCREEN IS SET TO FULL SCREEN */
+    margin-top: -40px;
+    position: relative;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+#characters .container .content .card-container .card-gallery .card .layer .info {
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    bottom: 100px;
+    padding: 24px;
+    opacity: 0;
+}
+
+#characters .container .content .card-container .card-gallery .card:hover .layer .info {
+    opacity: 1;
+    animation: infoAnim 1s ease-in-out;
+}
+
+#characters .container .content .card-container .slider {
+    width: 60vw;
+    height: 20vh;
+    display: flex;
+    justify-content: space-between;
+}
+
+.placeholder {
+    opacity: 0;
+}
+
+#characters .container .content .card-container .slider p {
+    color: black;
+    font-size: 32px;
+    padding: 16px 40px;
+}
+
+/* SECTION - ENEMIES PAGE*/
+#enemies .head {
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 80px 40px;
+}
+
+#enemies .head a {
+    cursor: pointer;
+}
+
+#enemies .head a:hover {
+    background-color: white;
+    color: white;
+}
+
+#enemies .head a:nth-child(1) {
+    padding: 16px 32px;
+    border-right: 1px solid black;
+}
+
+#enemies .head a:nth-child(2) {
+    padding: 16px 32px;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+}
+
+#enemies .head a:nth-child(3) {
+    padding: 16px 32px;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+}
+
+#enemies .head a:nth-child(4) {
+    padding: 16px 32px;
+    border-left: 1px solid black;
+}
+
+#enemies .container {
+    width: 100vw;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#enemies .container .content {
+    width: 100vw;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 80px;
+}
+
+#enemies .container .content .card {
+    width: 30vw;
+    height: 60vh;
+    margin: 8px 8px;
+    border: solid black;
+    border-radius: 0 40px 0 0;
+    box-shadow: 5px 8px;
+    filter: brightness(0.75);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#enemies .container .content .cardCommon,
+#enemies .container .content .cardElite,
+#enemies .container .content .cardNormal,
+#enemies .container .content .cardWeekly {
+    display: none;
+}
+
+#enemies .container .content .card:hover{
+    width: 50%;
+    filter: brightness(1);
+}
+
+#enemies .container .content .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#enemies .container .content .card:hover img {
+    transition: 0.7s;
+    transform: scale(1.1);
+}
+
+#enemies .container .content .card .label {
+    width: 100%;
+    height: 20%;
+    /* IF SCREEN IS NOT IN FULL SCREEN */
+    /* margin-top: -250px; */
+    /* IF SCREEN IS SET TO FULL SCREEN */
+    margin-top: -30px;
+    position: relative;
+}
+
+#enemies .container .content .card .label h1 {
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    bottom: 100px;
+    padding: 24px;
+}
+
+#enemies #elite,
+#enemies #normal,
+#enemies #weekly {
+    display: none;
+}
+
+#enemies .foot {
+    color: black;
+    font-size: 40px;
+    font-weight: bold;
+    margin: 24px 80px 40px;
+    padding: 8px 80px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#enemies .foot div:nth-child(1),
+#enemies .foot div:nth-child(3) {
+    cursor: pointer;
+}
+
+#enemies .foot div:nth-child(1):hover,
+#enemies .foot div:nth-child(3):hover {
+    color: white;
+}
+
+/* SECTION - REGIONS PAGE*/
+#regions .head {
+    color: black;
+    font-size: 48px;
+    font-weight: bold;
+    padding: 48px 80px 16px;
+}
+
+#regions .content {
+    display: flex;
+    align-items: center;
+    /* padding: 0 80px; */
+}
+
+#regions .content .card {
+    width: 85vw;
+    height: 60vh;
+    margin: 8px 80px;
+    border: solid black;
+    border-radius: 80px;
+    box-shadow: 5px 7px;
+    filter: brightness(0.75);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#regions .content .card:hover {
+    filter: brightness(1);
+}
+
+#regions .content .regCard {
+    display: none;
+}
+
+#regions .content .regCard.active {
+    display: block;
+}
+
+#regions .content .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#regions .content .card .label {
+    color: white;
+    font-size: 80px;
+    padding: 16px;
+    margin-top: -170px;
+}
+
+#regions .content button {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    width: max-content;
+    height: max-content;
+    background-color: #191c29;
+    border-radius: 0 40px 40px 0;
+    margin: -64px;
+    padding: 16px 40px;
+}
+
+/* SECTION - REGIONS - POPUP */
+.regPopup {
+    /* width: 100vw;
+    height: 100vh; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.regPopup .popup {
+    width: 70vw;
+    height: 90vh;
+    background-color: #191c29;
+    border-radius: 5%;
+    /* background: url(./pictures/background.jfif) center / cover no-repeat; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 4vh;
+    transition: 1s;
+    opacity: 0;
+    z-index: 1;
+    visibility: hidden;
+    padding: 24px;
+}
+
+.regPopup .popup .close p {
+    width: 30vw;
+    font-size: 56px;
+    font-weight: bold;
+    text-align: right;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    padding: 0 1.5rem 0 0;
+    cursor: pointer;
+}
+
+.regPopup .popup .close p:hover {
+    color: #93a3b1;
+}
+
+.regPopup .popup .head {
+    color: beige;
+    font-size: 56px;
+    font-weight: bold;
+    margin: 0 0 24px;
+}
+
+.regPopup .popup .content {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    overflow-y: scroll;
+}
+
+.regPopup .popup .content::-webkit-scrollbar {
+    display: none;
+}
+
+.regPopup .popup .content .des {
+    color: beige;
+    font-size: 24px;
+    text-align: center;
+    padding: 8px;
+}
+
+.regPopup .popup .space {
+    width: 40vw;
+    margin: 16px;
+    border: 1px solid black;
+}
+
+.regPopup .popup .content .title {
+    color: beige;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
+}
+
+.regPopup .popup .content img {
+    width: 75%;
+    height: 75%;
+    padding: 8px;
+}
+
+.regPopup .popup .content .info {
+    color: beige;
+    font-size: 24px;
+    text-align: center;
+    padding: 8px 96px;
+}
+
+.regPopup .popup .content .loc {
+    color: beige;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 96px 80px;
+}
+/* SECTION - REGIONS - POPUP - MONDSTADT */
+.popupMondstadt.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(5%);
+    transition: 1s;
+}
+
+#regions.active,
+#footer.active {
+    filter: blur(20px);
+}
+
+/* SECTION - REGIONS - POPUP - LIYUE */
+.popupLiyue.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(5%);
+    transition: 1s;
+}
+
+#regions.active,
+#footer.active {
+    filter: blur(20px);
+}
+
+/* SECTION - REGIONS - POPUP - INAZUMA */
+.popupInazuma.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(5%);
+    transition: 1s;
+}
+
+#regions.active,
+#footer.active {
+    filter: blur(20px);
+}
+
+/* SECTION - REGIONS - POPUP - SUMERU */
+.popupSumeru.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(5%);
+    transition: 1s;
+}
+
+#regions.active,
+#footer.active {
+    filter: blur(20px);
+}
+
+/* SECTION - REGIONS - POPUP - FONTAINE */
+.popupFontaine.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(5%);
+    transition: 1s;
+}
+
+#regions.active,
+#footer.active {
+    filter: blur(20px);
+}
+
+/* SECTION - GAMEPLAY */
+#gameplay img {
+    width: 20%;
+    height: 20%;
+    margin: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* FOOTER */
+footer {
+    background-color: #191c29;
+    width: 100vw;
+    height: 13vh;
+    display: flex;
+}
+
+footer .logo img {
+    float: right;
+    width: 50%;
+}
+
+footer .esrb img {
+    width: 100%;
+    padding: 6px;
+}
+
+footer .pegi img {
+    width: 100%;
+}
+
+footer .text p {
+    padding: 0px 0px 8px 0px;
+}
+
+footer div {
+    color: white;
+    padding: 16px;
+}
+
+/* KEYFRAMES */
+@keyframes infoAnim {
+    from {
+        transform: translateX(50px);
+    }
+}
+
+@keyframes color_anim {
+    0% {
+      fill: white;
+    }
+  
+    50% {
+      fill: #191c29;
+    }
+  
+    100% {
+      fill: white;
+    }
+}
+
+#lore, #about {
+    font-size: 400px;
+    font-weight: bold;
+}
